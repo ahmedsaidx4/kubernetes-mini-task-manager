@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mini-task-manager
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: mini-task-manager
+
+  template:
+    metadata:
+      labels:
+        app: mini-task-manager
+
+    spec:
+      containers:
+        - name: mini-task-manager
+          image: ahmedsaidx4/mini-task-manager:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
